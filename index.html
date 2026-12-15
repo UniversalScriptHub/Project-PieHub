@@ -28,6 +28,7 @@
           colors: {
             obsidian: '#08090d',
             surface: '#11131a',
+            cardSurface: '#13161f',
             surfaceBorder: '#1f2433',
           },
           boxShadow: {
@@ -42,24 +43,29 @@
 
   <style>
     body {
-      background-color: #08090d;
+      background-color: #0b0d14;
       color: #f8fafc;
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
+      caret-color: transparent;
+    }
+
+    input, textarea, code {
+      caret-color: #22d3ee;
     }
 
     ::-webkit-scrollbar {
       width: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #08090d;
+      background: #0b0d14;
     }
     ::-webkit-scrollbar-thumb {
       background: #1f2433;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #6366f1;
+      background: #06b6d4;
     }
 
     /* Subtle Cyber Grid */
@@ -71,22 +77,56 @@
     }
 
     .glass-nav {
-      background: rgba(8, 9, 13, 0.84);
+      background: rgba(11, 13, 20, 0.86);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid #1f2433;
     }
 
     .glass-card {
-      background: #11131a;
+      background-color: #13161f;
       border: 1px solid #1f2433;
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.2s ease-out,
+                  box-shadow 0.2s ease-out;
     }
 
     .glass-card:hover {
-      border-color: rgba(99, 102, 241, 0.5);
-      transform: translateY(-4px);
-      box-shadow: 0 14px 35px -12px rgba(99, 102, 241, 0.25);
+      border-color: rgba(6, 182, 212, 0.45);
+      transform: translate3d(0, -4px, 0);
+      box-shadow: 0 14px 35px -12px rgba(6, 182, 212, 0.2);
+    }
+
+    /* Zero vertical shift on game cards eliminates sub-pixel hairline flicker completely */
+    .game-card {
+      background-color: #13161f;
+      border: 1px solid #1f2433;
+      transform: none !important;
+      transition: border-color 0.2s ease-out, box-shadow 0.2s ease-out;
+    }
+
+    .game-card:hover {
+      transform: none !important;
+      border-color: rgba(6, 182, 212, 0.5);
+      box-shadow: 0 8px 28px rgba(6, 182, 212, 0.12);
+    }
+
+    .thumb-wrapper {
+      background-color: #13161f;
+      isolation: isolate;
+    }
+
+    .thumb-img {
+      transform: scale(1.01);
+      transform-origin: center center;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      will-change: transform;
+      transition: transform 0.3s ease-out;
+    }
+
+    .game-card:hover .thumb-img {
+      transform: scale(1.03);
     }
 
     .modal-backdrop {
@@ -121,7 +161,7 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-indigo-500/30 selection:text-indigo-200 relative">
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200 relative caret-transparent select-none">
 
   <!-- Ambient Cyber Glows -->
   <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
@@ -176,7 +216,7 @@
         </div>
 
         <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-[#11131a] border border-[#1f2433] text-zinc-300 hover:text-white cursor-pointer">
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-[#11131a] border border-[#1f2433] text-zinc-300 hover:text-white outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 cursor-pointer">
           <i class="fa-solid fa-bars text-base"></i>
         </button>
       </div>
@@ -317,20 +357,20 @@
             <div class="relative min-w-[260px] sm:min-w-[290px]">
               <i class="fa-solid fa-magnifying-glass text-xs text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
               <input id="game-search-input" type="text" placeholder="Search games or features..."
-                     class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-[#11131a] border border-[#1f2433] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-cyan-400/60 transition-colors" />
+                     class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-[#11131a] border border-[#1f2433] text-sm text-white placeholder-zinc-500 caret-cyan-400 select-text focus:outline-none focus:border-cyan-400/60 transition-colors" />
             </div>
 
             <div class="inline-flex p-1 rounded-xl bg-[#11131a] border border-[#1f2433]" role="group" aria-label="Filter scripts">
               <button data-filter="All" id="tab-all"
-                      class="filter-tab px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-gradient-to-r from-indigo-500 to-cyan-500 text-white shadow-sm cursor-pointer">
+                      class="filter-tab caret-transparent select-none px-3.5 py-1.5 rounded-lg text-xs font-bold transition-[background-color,color,box-shadow] duration-200 ease-out bg-gradient-to-r from-indigo-500 to-cyan-500 text-white shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 cursor-pointer">
                 All (4)
               </button>
               <button data-filter="Working" id="tab-working"
-                      class="filter-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition-all cursor-pointer">
+                      class="filter-tab caret-transparent select-none px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition-[background-color,color,box-shadow] duration-200 ease-out outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 cursor-pointer">
                 Working
               </button>
               <button data-filter="Updated" id="tab-updated"
-                      class="filter-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition-all cursor-pointer">
+                      class="filter-tab caret-transparent select-none px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition-[background-color,color,box-shadow] duration-200 ease-out outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 cursor-pointer">
                 Updated
               </button>
             </div>
@@ -350,7 +390,7 @@
           <h3 class="text-lg font-bold text-white">No matching scripts found</h3>
           <p class="text-sm text-zinc-400 mt-1">Try searching another game title or reset your active filters.</p>
           <button id="reset-filters-btn"
-                  class="mt-4 px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 transition-colors cursor-pointer">
+                  class="mt-4 px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 cursor-pointer">
             Reset Filters
           </button>
         </div>
@@ -431,7 +471,7 @@
         <div class="space-y-3">
           <!-- FAQ 1 -->
           <div class="faq-item rounded-2xl bg-[#11131a] border border-[#1f2433] overflow-hidden">
-            <button class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-white hover:text-cyan-300 transition-colors cursor-pointer">
+            <button class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-white hover:text-cyan-300 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 cursor-pointer">
               <span>Are all scripts really keyless?</span>
               <i class="fa-solid fa-chevron-down faq-icon text-xs text-zinc-400 transition-transform duration-200 shrink-0"></i>
             </button>
@@ -442,7 +482,7 @@
 
           <!-- FAQ 2 -->
           <div class="faq-item rounded-2xl bg-[#11131a] border border-[#1f2433] overflow-hidden">
-            <button class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-white hover:text-cyan-300 transition-colors cursor-pointer">
+            <button class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-white hover:text-cyan-300 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 cursor-pointer">
               <span>Which executors are supported?</span>
               <i class="fa-solid fa-chevron-down faq-icon text-xs text-zinc-400 transition-transform duration-200 shrink-0"></i>
             </button>
@@ -453,7 +493,7 @@
 
           <!-- FAQ 3 -->
           <div class="faq-item rounded-2xl bg-[#11131a] border border-[#1f2433] overflow-hidden">
-            <button class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-white hover:text-cyan-300 transition-colors cursor-pointer">
+            <button class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-white hover:text-cyan-300 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 cursor-pointer">
               <span>How do I report a bug or request a game?</span>
               <i class="fa-solid fa-chevron-down faq-icon text-xs text-zinc-400 transition-transform duration-200 shrink-0"></i>
             </button>
@@ -510,7 +550,7 @@
             <!-- Populated dynamically -->
           </div>
           <button id="close-modal-btn" aria-label="Close modal"
-                  class="w-8 h-8 rounded-lg bg-black/60 hover:bg-black/85 border border-white/15 text-zinc-200 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0">
+                  class="w-8 h-8 rounded-lg bg-black/60 hover:bg-black/85 border border-white/15 text-zinc-200 hover:text-white flex items-center justify-center transition-colors outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 cursor-pointer shrink-0">
             <i class="fa-solid fa-xmark text-sm"></i>
           </button>
         </div>
@@ -540,21 +580,21 @@
 
         <div>
           <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-2">Loadstring</h4>
-          <div class="p-3.5 rounded-xl bg-[#08090d] border border-[#1f2433] font-mono text-xs leading-relaxed text-zinc-200 break-all">
-            <code id="modal-loadstring"></code>
+          <div class="p-3.5 rounded-xl bg-[#0b0d14] border border-[#1f2433] font-mono text-xs leading-relaxed text-zinc-200 break-all select-text">
+            <code id="modal-loadstring" class="caret-cyan-400 select-text"></code>
           </div>
         </div>
 
         <!-- Modal Footer Actions: Copy Script + Synced Like Button Only -->
         <div class="pt-1 flex items-center gap-2.5">
           <button id="modal-copy-btn"
-                  class="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-sm text-zinc-950 bg-gradient-to-r from-cyan-400 to-emerald-300 hover:from-cyan-300 hover:to-white shadow-glow-cyan transition-all cursor-pointer">
+                  class="caret-transparent select-none flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-sm text-zinc-950 bg-gradient-to-r from-cyan-400 to-emerald-300 hover:from-cyan-300 hover:to-white shadow-glow-cyan transition-[background-color,box-shadow] duration-200 ease-out outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 cursor-pointer">
             <i class="fa-regular fa-copy"></i>
             <span>Copy Script</span>
           </button>
 
           <button id="modal-like-btn"
-                  class="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-mono text-sm font-bold border transition-all cursor-pointer">
+                  class="caret-transparent select-none inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-mono text-sm font-bold border transition-[background-color,border-color,color,box-shadow] duration-200 ease-out outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 cursor-pointer">
             <i class="fa-solid fa-thumbs-up"></i>
             <span id="modal-like-count">0</span>
           </button>
@@ -655,7 +695,7 @@
           placeId: "142823291",
           robloxUrl: "https://www.roblox.com/games/142823291/Murder-Mystery-2",
           title: "Murder Mystery 2",
-          status: "Updated",
+          status: "Working",
           updated: true,
           keyless: true,
           initialLikes: 2865,
@@ -690,13 +730,13 @@
           iconClass: "fa-solid fa-paw",
           loadstring:
             'loadstring(game:HttpGet("https://raw.githubusercontent.com/projectRverse/MainADM/refs/heads/main/MainguiAdoptMe"))()',
-          tags: ["Ailment Farm", "Auto Neon", "Bucks Farm", "and more...."],
+          tags: ["Auto Farm", "Pet Age Up", "Auto Neon", "and more...."],
           features: [
-            "Auto Pet & Baby Ailment Farm",
-            "Auto Age Potions & Neon Maker",
+            "Auto Farm Pet & Baby Ailments",
+            "Auto Pet Age Up & Potion Feeder",
+            "Auto Neon & Mega Neon Maker",
             "Auto Bucks & Event Currency Farm",
             "Teleport to Nursery, Gifts & Main Map",
-            "Anti-AFK & Auto Trade Helper",
             "and more...."
           ]
         }
@@ -1094,10 +1134,10 @@
 
       if (isLiked) {
         btn.className =
-          "like-script-btn inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-mono text-xs font-bold bg-indigo-500/20 text-cyan-300 border border-cyan-400/50 shadow-glow-cyan transition-all cursor-pointer";
+          "like-script-btn caret-transparent select-none inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-mono text-xs font-bold bg-indigo-500/20 text-cyan-300 border border-cyan-400/50 shadow-glow-cyan transition-[background-color,border-color,color,box-shadow] duration-200 ease-out outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 cursor-pointer";
       } else {
         btn.className =
-          "like-script-btn inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-mono text-xs font-semibold bg-[#08090d] hover:bg-white/[0.06] text-zinc-300 border border-[#1f2433] transition-all cursor-pointer";
+          "like-script-btn caret-transparent select-none inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-mono text-xs font-semibold bg-[#0b0d14] hover:bg-white/[0.06] text-zinc-300 border border-[#1f2433] transition-[background-color,border-color,color,box-shadow] duration-200 ease-out outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 cursor-pointer";
       }
     }
 
@@ -1111,10 +1151,10 @@
 
       if (isLiked) {
         modalLikeBtn.className =
-          "inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-mono text-sm font-bold bg-indigo-500/20 text-cyan-300 border border-cyan-400/50 shadow-glow-cyan transition-all cursor-pointer";
+          "caret-transparent select-none inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-mono text-sm font-bold bg-indigo-500/20 text-cyan-300 border border-cyan-400/50 shadow-glow-cyan transition-[background-color,border-color,color,box-shadow] duration-200 ease-out outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 cursor-pointer";
       } else {
         modalLikeBtn.className =
-          "inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-mono text-sm font-semibold bg-[#08090d] hover:bg-white/[0.06] text-zinc-300 border border-[#1f2433] transition-all cursor-pointer";
+          "caret-transparent select-none inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-mono text-sm font-semibold bg-[#0b0d14] hover:bg-white/[0.06] text-zinc-300 border border-[#1f2433] transition-[background-color,border-color,color,box-shadow] duration-200 ease-out outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 cursor-pointer";
       }
     }
 
@@ -1157,15 +1197,15 @@
           const likeCountFormatted = getGameLikeCount(game).toLocaleString("en-US");
 
           const likeBtnClasses = isLiked
-            ? "like-script-btn inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-mono text-xs font-bold bg-indigo-500/20 text-cyan-300 border border-cyan-400/50 shadow-glow-cyan transition-all cursor-pointer"
-            : "like-script-btn inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-mono text-xs font-semibold bg-[#08090d] hover:bg-white/[0.06] text-zinc-300 border border-[#1f2433] transition-all cursor-pointer";
+            ? "like-script-btn caret-transparent select-none inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-mono text-xs font-bold bg-indigo-500/20 text-cyan-300 border border-cyan-400/50 shadow-glow-cyan transition-[background-color,border-color,color,box-shadow] duration-200 ease-out outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 cursor-pointer"
+            : "like-script-btn caret-transparent select-none inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-mono text-xs font-semibold bg-[#0b0d14] hover:bg-white/[0.06] text-zinc-300 border border-[#1f2433] transition-[background-color,border-color,color,box-shadow] duration-200 ease-out outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 cursor-pointer";
 
           const initialThumbSrc =
             resolvedThumbnailCache[game.id] || game.image || getFallbackBanner(game);
 
           const coverImageHtml = `<img data-thumb-game="${game.id}" src="${initialThumbSrc}" alt="${game.title}" loading="lazy"
                   onerror="this.onerror=null; this.src=getFallbackBanner(HUB_CONFIG.games.find(g => g.id === '${game.id}'))"
-                  class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-110" />`;
+                  class="thumb-img absolute inset-0 w-full h-full object-cover object-center" />`;
 
           const tagsHtml = game.tags
             .map((tag) => {
@@ -1183,17 +1223,18 @@
             .join("");
 
           return `
-            <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
+            <article tabindex="-1" class="game-card caret-transparent select-none rounded-2xl overflow-hidden flex flex-col justify-between group outline-none">
               <div>
-                <!-- 16:9 Widescreen Roblox Thumbnail Cover Banner -->
-                <div class="relative aspect-video w-full p-4 bg-gradient-to-br ${game.gradient} bg-cyber-grid border-b border-[#1f2433] flex flex-col justify-between overflow-hidden">
+                <!-- Fixed Even-Integer Height Roblox Thumbnail Banner (176px / 192px) -->
+                <div class="thumb-wrapper relative h-44 sm:h-48 w-full p-4 bg-[#13161f] flex flex-col justify-between overflow-hidden">
                   ${coverImageHtml}
 
-                  <!-- Dark Gradient Overlay for Crisp Badge & Title Legibility -->
-                  <div class="absolute inset-0 bg-gradient-to-t from-[#11131a] via-[#08090d]/45 to-[#08090d]/35 pointer-events-none"></div>
+                  <!-- Extended Dark Gradient Overlay & Solid Seam Mask burying bottom 4px in #13161f -->
+                  <div class="pointer-events-none absolute -inset-x-1 -top-1 -bottom-2 bg-gradient-to-t from-[#13161f] via-[#13161f]/45 to-transparent"></div>
+                  <div class="pointer-events-none absolute -bottom-1 -left-1 -right-1 h-2 bg-[#13161f] z-10"></div>
 
                   <!-- Top Badges: Working + Keyless -->
-                  <div class="flex items-center justify-between gap-2 relative z-10">
+                  <div class="flex items-center justify-between gap-2 relative z-20">
                     <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-400/40 backdrop-blur-sm shadow-sm">
                       <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 status-pulse"></span>
                       ${game.status}
@@ -1205,19 +1246,19 @@
                     </span>
                   </div>
 
-                  <!-- Bottom Banner Title & Game Icon -->
-                  <div class="flex items-end justify-between gap-3 relative z-10">
+                  <!-- Bottom Banner Title & Game Icon (z-20 above seam mask) -->
+                  <div class="flex items-end justify-between gap-3 relative z-20">
                     <h3 class="text-lg font-extrabold text-white leading-snug drop-shadow group-hover:text-cyan-300 transition-colors">
                       ${game.title}
                     </h3>
-                    <div class="w-9 h-9 rounded-xl bg-[#08090d]/80 backdrop-blur-sm border border-white/15 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                    <div class="w-9 h-9 rounded-xl bg-[#0b0d14]/80 backdrop-blur-sm border border-white/15 flex items-center justify-center shrink-0 transition-transform duration-200 ease-out group-hover:scale-105">
                       <i class="${game.iconClass} text-cyan-300 text-sm"></i>
                     </div>
                   </div>
                 </div>
 
                 <!-- Card Feature Tags -->
-                <div class="p-5 pb-4">
+                <div class="p-5 pb-4 bg-[#13161f]">
                   <div class="flex flex-wrap gap-1.5">
                     ${tagsHtml}
                   </div>
@@ -1225,16 +1266,16 @@
               </div>
 
               <!-- Card Actions: Primary Copy Script + Secondary View Features + Like Button -->
-              <div class="px-5 pb-5 space-y-2.5">
+              <div class="px-5 pb-5 space-y-2.5 bg-[#13161f]">
                 <button data-copy-game="${game.id}"
-                        class="copy-script-btn w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-zinc-950 bg-gradient-to-r from-cyan-400 to-emerald-300 hover:from-cyan-300 hover:to-white transition-all cursor-pointer">
+                        class="copy-script-btn caret-transparent select-none w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-zinc-950 bg-gradient-to-r from-cyan-400 to-emerald-300 hover:from-cyan-300 hover:to-white transition-[background-color,box-shadow] duration-200 ease-out outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 cursor-pointer">
                   <i class="fa-regular fa-copy"></i>
                   <span>Copy Script</span>
                 </button>
 
                 <div class="flex items-center gap-2">
                   <button data-details-game="${game.id}"
-                          class="details-script-btn flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-semibold text-zinc-200 bg-white/[0.04] hover:bg-white/[0.09] border border-[#1f2433] transition-colors cursor-pointer">
+                          class="details-script-btn caret-transparent select-none flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-semibold text-zinc-200 bg-white/[0.04] hover:bg-white/[0.09] border border-[#1f2433] transition-[background-color,border-color,color] duration-200 ease-out outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 cursor-pointer">
                     <i class="fa-solid fa-list-check text-indigo-400"></i>
                     <span>View Features</span>
                   </button>
