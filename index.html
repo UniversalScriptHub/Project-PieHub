@@ -200,7 +200,7 @@
           <a href="#home" class="hover:text-white transition-colors">Home</a>
           <a href="#games" class="text-cyan-400 font-semibold hover:text-cyan-300 transition-colors flex items-center gap-1.5">
             <span>Games</span>
-            <span id="nav-games-pill" class="font-mono text-[11px] px-1.5 py-0.2 rounded bg-cyan-500/15 text-cyan-300">5</span>
+            <span id="nav-games-pill" class="font-mono text-[11px] px-1.5 py-0.2 rounded bg-cyan-500/15 text-cyan-300">6</span>
           </a>
           <a href="#features" class="hover:text-white transition-colors">Features</a>
           <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
@@ -225,7 +225,7 @@
     <!-- Mobile Navigation Dropdown -->
     <div id="mobile-menu" class="hidden md:hidden border-t border-[#1f2433] bg-[#08090d]/95 px-4 pt-3 pb-5 space-y-2">
       <a href="#home" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white">Home</a>
-      <a href="#games" id="mobile-games-link" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-cyan-400 bg-cyan-500/10">Games (5)</a>
+      <a href="#games" id="mobile-games-link" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-cyan-400 bg-cyan-500/10">Games (6)</a>
       <a href="#features" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white">Features</a>
       <a href="#faq" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white">FAQ</a>
       <div class="pt-2">
@@ -320,7 +320,7 @@
             <div>
               <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400 block">Supported Games</span>
               <div class="mt-1.5">
-                <span id="stat-supported-games" class="font-mono text-2xl sm:text-3xl font-extrabold text-white">5 Games</span>
+                <span id="stat-supported-games" class="font-mono text-2xl sm:text-3xl font-extrabold text-white">6 Games</span>
                 <span class="block text-xs font-medium text-cyan-400 mt-0.5">100% Keyless Access</span>
               </div>
             </div>
@@ -363,7 +363,7 @@
             <div class="inline-flex p-1 rounded-xl bg-[#11131a] border border-[#1f2433]" role="group" aria-label="Filter scripts">
               <button data-filter="All" id="tab-all"
                       class="filter-tab caret-transparent select-none px-3.5 py-1.5 rounded-lg text-xs font-bold transition-[background-color,color,box-shadow] duration-200 ease-out bg-gradient-to-r from-indigo-500 to-cyan-500 text-white shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 cursor-pointer">
-                All (5)
+                All (6)
               </button>
               <button data-filter="Working" id="tab-working"
                       class="filter-tab caret-transparent select-none px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition-[background-color,color,box-shadow] duration-200 ease-out outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 cursor-pointer">
@@ -476,7 +476,7 @@
               <i class="fa-solid fa-chevron-down faq-icon text-xs text-zinc-400 transition-transform duration-200 shrink-0"></i>
             </button>
             <div class="faq-content hidden px-5 pb-4 text-sm text-zinc-400 leading-relaxed border-t border-[#1f2433] pt-3">
-              Yes! Every single script on <strong class="text-white">Project PieHub</strong>—including Steal A Brainrot, Blade Ball, Murder Mystery 2, Adopt Me, and Locked in Fishing—is <strong class="text-emerald-300">100% Keyless</strong>. Simply click <strong class="text-cyan-300">Copy Script</strong>, paste it into your executor, and run it right away.
+              Yes! Every single script on <strong class="text-white">Project PieHub</strong>—including Steal A Brainrot, Blade Ball, Murder Mystery 2, Adopt Me, Locked in Fishing, and Fisch—is <strong class="text-emerald-300">100% Keyless</strong>. Simply click <strong class="text-cyan-300">Copy Script</strong>, paste it into your executor, and run it right away.
             </div>
           </div>
 
@@ -765,6 +765,31 @@
             "Instant TP Mythical Fish",
             "and more...."
           ]
+        },
+        {
+          id: "fisch",
+          placeId: "16732694052",
+          robloxUrl: "https://www.roblox.com/games/16732694052/Fisch",
+          title: "Fisch",
+          status: "Working",
+          updated: true,
+          keyless: true,
+          initialLikes: 1522,
+          customThumbnail: "",
+          image: "",
+          gradient: "from-teal-500/40 via-sky-600/20 to-[#11131a]",
+          iconClass: "fa-solid fa-fish",
+          loadstring:
+            'loadstring(game:HttpGet("https://raw.githubusercontent.com/projectRverse/ProjectFischLoader/refs/heads/main/KeylessLoader"))()',
+          tags: ["Auto Fish", "ESP Fish", "Island Teleport", "and more...."],
+          features: [
+            "Auto Cast & Auto Reel",
+            "Fish ESP & Rarity Highlight",
+            "Teleport to All Islands & NPCs",
+            "Auto Sell & Auto Buy Bait",
+            "Speed, Fly & Noclip",
+            "and more...."
+          ]
         }
       ]
     };
@@ -858,6 +883,36 @@
           <path d="M 315 175 C 350 135, 425 135, 455 175 C 425 215, 350 215, 315 175 Z" fill="#38bdf8" fill-opacity="0.15" stroke="#7dd3fc" stroke-opacity="0.6" stroke-width="2.5"/>
           <polygon points="455,175 485,152 485,198" fill="#2dd4bf" fill-opacity="0.35" stroke="#5eead4" stroke-opacity="0.65" stroke-width="2"/>
           <circle cx="350" cy="168" r="5" fill="#f0f9ff"/>
+        `;
+      } else if (id === "fisch") {
+        themeDef = `
+          <linearGradient id="bg-${id}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#02121f"/>
+            <stop offset="48%" stop-color="#063245"/>
+            <stop offset="100%" stop-color="#031e2e"/>
+          </linearGradient>
+          <linearGradient id="deep-${id}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0e7490" stop-opacity="0.05"/>
+            <stop offset="100%" stop-color="#0e7490" stop-opacity="0.38"/>
+          </linearGradient>
+        `;
+        artworkSvg = `
+          <rect width="768" height="432" fill="url(#bg-${id})"/>
+          <circle cx="615" cy="95" r="150" fill="#06b6d4" fill-opacity="0.18"/>
+          <circle cx="150" cy="330" r="170" fill="#14b8a6" fill-opacity="0.16"/>
+          <rect y="200" width="768" height="232" fill="url(#deep-${id})"/>
+          <circle cx="205" cy="115" r="9" fill="none" stroke="#67e8f9" stroke-opacity="0.45" stroke-width="2"/>
+          <circle cx="243" cy="72" r="6" fill="none" stroke="#67e8f9" stroke-opacity="0.35" stroke-width="2"/>
+          <circle cx="565" cy="140" r="7" fill="none" stroke="#67e8f9" stroke-opacity="0.4" stroke-width="2"/>
+          <circle cx="605" cy="205" r="11" fill="none" stroke="#67e8f9" stroke-opacity="0.3" stroke-width="2"/>
+          <path d="M 0 268 Q 128 240 256 268 T 512 268 T 768 268" fill="none" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="2.5"/>
+          <path d="M 0 300 Q 128 272 256 300 T 512 300 T 768 300" fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="2"/>
+          <circle cx="384" cy="180" r="118" fill="none" stroke="#22d3ee" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="10 8"/>
+          <path d="M 300 180 C 340 132, 428 132, 468 180 C 428 228, 340 228, 300 180 Z" fill="#0ea5e9" fill-opacity="0.18" stroke="#7dd3fc" stroke-opacity="0.65" stroke-width="2.5"/>
+          <polygon points="468,180 502,152 502,208" fill="#2dd4bf" fill-opacity="0.35" stroke="#5eead4" stroke-opacity="0.7" stroke-width="2"/>
+          <circle cx="338" cy="172" r="5.5" fill="#f0f9ff"/>
+          <path d="M 380 148 L 392 168 L 368 168 Z" fill="#5eead4" fill-opacity="0.55"/>
+          <path d="M 560 360 L 588 336 L 616 360 L 644 336 L 672 360" fill="none" stroke="#67e8f9" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
         `;
       } else {
         themeDef = `
